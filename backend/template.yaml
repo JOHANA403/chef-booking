@@ -171,7 +171,7 @@ Resources:
       FunctionName: !Sub "${AWS::StackName}-form-submission"
       CodeUri: src/
       Handler: form_submission.handler
-      Runtime: python3.12
+      Runtime: python3.13
       Timeout: 60
       Environment:
         Variables:
@@ -208,7 +208,7 @@ Resources:
       FunctionName: !Sub "${AWS::StackName}-admin"
       CodeUri: src/
       Handler: admin.handler
-      Runtime: python3.12
+      Runtime: python3.13
       Timeout: 60
       Environment:
         Variables:
@@ -293,7 +293,7 @@ Resources:
       FunctionName: !Sub "${AWS::StackName}-beautify-chef"
       CodeUri: src/
       Handler: beautify_chef.handler
-      Runtime: python3.12
+      Runtime: python3.13
       Timeout: 60
       Environment:
         Variables:
@@ -318,7 +318,7 @@ Resources:
       FunctionName: !Sub "${AWS::StackName}-chatbot"
       CodeUri: src/
       Handler: chatbot.handler
-      Runtime: python3.12
+      Runtime: python3.13
       Timeout: 60
       Environment:
         Variables:
@@ -349,7 +349,7 @@ Resources:
       FunctionName: !Sub "${AWS::StackName}-diet-plan"
       CodeUri: src/
       Handler: diet_plan.handler
-      Runtime: python3.12
+      Runtime: python3.13
       Timeout: 300          # ✅ 5 minutes
       MemorySize: 1024     # ✅ 1 GB RAM (recommended for OpenAI + JSON + PDF)
       Environment:
@@ -501,7 +501,7 @@ Resources:
       FunctionName: !Sub "${AWS::StackName}-blog-submission"
       CodeUri: src/
       Handler: blog_submission.lambda_handler
-      Runtime: python3.12
+      Runtime: python3.13
       Timeout: 60
       Environment:
         Variables:
@@ -558,7 +558,7 @@ Resources:
       FunctionName: !Sub "${AWS::StackName}-catering-submission"
       CodeUri: src/
       Handler: catering_submission.lambda_handler
-      Runtime: python3.12
+      Runtime: python3.13
       Timeout: 60
       Environment:
         Variables:
@@ -582,7 +582,7 @@ Resources:
       FunctionName: !Sub "${AWS::StackName}-enquiry-submission"
       CodeUri: src/
       Handler: enquiry_form.lambda_handler
-      Runtime: python3.12
+      Runtime: python3.13
       Timeout: 60
       Environment:
         Variables:
@@ -618,7 +618,7 @@ Resources:
       FunctionName: !Sub "${AWS::StackName}-chef-application"
       CodeUri: src/
       Handler: chef_application.lambda_handler
-      Runtime: python3.12
+      Runtime: python3.13
       Timeout: 60
       Environment:
         Variables:
@@ -665,7 +665,7 @@ Resources:
       FunctionName: !Sub "${AWS::StackName}-diet-plan-worker"
       CodeUri: src/
       Handler: diet_plan_worker.handler
-      Runtime: python3.12
+      Runtime: python3.13
       Timeout: 900          # 15 minutes for OpenAI processing
       MemorySize: 1024     # 1 GB RAM
       Environment:
