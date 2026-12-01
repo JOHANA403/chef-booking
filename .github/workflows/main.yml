@@ -48,3 +48,7 @@ jobs:
             --no-confirm-changeset \
             --no-fail-on-empty-changeset \
             --parameter-overrides OpenAiApiKey="${{ secrets.OPEN_AI_KEY }}"
+
+      - name: Sync frontend to S3
+        run: |
+          aws s3 sync website/ s3://maharaja-chef-website-483199421143 --delete
