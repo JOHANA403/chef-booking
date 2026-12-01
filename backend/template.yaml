@@ -3,10 +3,10 @@ Transform: AWS::Serverless-2016-10-31
 Description: Backend infrastructure for Chef Services website with API Gateway, Lambda, and DynamoDB
 
 Parameters:
-  StackName:
+  OpenAiApiKey:
     Type: String
-    Default: chef-services-backend
-    Description: Name of the CloudFormation stack
+    NoEcho: true
+    Description: OpenAI API key for chatbot, beautify chef, and diet plan features
 
 Resources:
   # DynamoDB Tables
@@ -298,16 +298,11 @@ Resources:
       Environment:
         Variables:
           CHEF_TABLE: !Ref ChefTable
-          OPENAI_API_KEY: !Sub "{{resolve:secretsmanager:arn:aws:secretsmanager:us-east-1:985539754737:secret:maharajachef-6whRGm:SecretString:openai_api_key}}"
+          OPENAI_API_KEY: !Ref OpenAiApiKey
       Policies:
         - DynamoDBReadPolicy:
             TableName: !Ref ChefTable
-        - Version: '2012-10-17'
-          Statement:
-            - Effect: Allow
-              Action:
-                - secretsmanager:GetSecretValue
-              Resource: "arn:aws:secretsmanager:us-east-1:985539754737:secret:maharajachef-6whRGm"
+      
       Events:
         BeautifyChef:
           Type: Api
@@ -328,16 +323,11 @@ Resources:
       Environment:
         Variables:
           CHAT_HISTORY_TABLE: !Ref ChatHistoryTable
-          OPENAI_API_KEY: !Sub "{{resolve:secretsmanager:arn:aws:secretsmanager:us-east-1:985539754737:secret:maharajachef-6whRGm:SecretString:openai_api_key}}"
+          OPENAI_API_KEY: !Ref OpenAiApiKey
       Policies:
         - DynamoDBCrudPolicy:
             TableName: !Ref ChatHistoryTable
-        - Version: '2012-10-17'
-          Statement:
-            - Effect: Allow
-              Action:
-                - secretsmanager:GetSecretValue
-              Resource: "arn:aws:secretsmanager:us-east-1:985539754737:secret:maharajachef-6whRGm"
+       
       Events:
         Chat:
           Type: Api
@@ -366,19 +356,14 @@ Resources:
         Variables:
           DIET_PLAN_USERS_TABLE: !Ref DietPlanUsersTable
           DIET_PLANS_TABLE: !Ref DietPlansTable
-          OPENAI_API_KEY: !Sub "{{resolve:secretsmanager:arn:aws:secretsmanager:us-east-1:985539754737:secret:maharajachef-6whRGm:SecretString:openai_api_key}}"
-          S3_BUCKET: maharaja-chef-diet-plans
+          OPENAI_API_KEY: !Ref OpenAiApiKey
+          S3_BUCKET: !Sub "${AWS::StackName}-diet-plans"
       Policies:
         - DynamoDBCrudPolicy:
             TableName: !Ref DietPlanUsersTable
         - DynamoDBCrudPolicy:
             TableName: !Ref DietPlansTable
-        - Version: '2012-10-17'
-          Statement:
-            - Effect: Allow
-              Action:
-                - secretsmanager:GetSecretValue
-              Resource: "arn:aws:secretsmanager:us-east-1:985539754737:secret:maharajachef-6whRGm"
+       
         - AmazonS3FullAccess
         - Version: '2012-10-17'
           Statement:
@@ -638,8 +623,8 @@ Resources:
       Environment:
         Variables:
           CHEF_APPLICATION_TABLE: !Ref ChefApplicationTable
-          CHEF_APPLICATION_BUCKET: maharaja-chef-applications
-          FROM_EMAIL: info@maharajachef.com
+          CHEF_APPLICATION_BUCKET: !Sub "${AWS::StackName}-chef-applications"
+          FROM_EMAIL: aman@thegreatmaharaja.com
       Policies:
         - DynamoDBCrudPolicy:
             TableName: !Ref ChefApplicationTable
@@ -650,7 +635,7 @@ Resources:
                 - s3:PutObject
                 - s3:GetObject
                 - s3:DeleteObject
-              Resource: !Sub "arn:aws:s3:::maharaja-chef-applications/*"
+              Resource: !Sub "arn:aws:s3:::!Sub "${AWS::StackName}-chef-applications"/*"
         - Version: '2012-10-17'
           Statement:
             - Effect: Allow
@@ -687,19 +672,14 @@ Resources:
         Variables:
           DIET_PLAN_USERS_TABLE: !Ref DietPlanUsersTable
           DIET_PLANS_TABLE: !Ref DietPlansTable
-          OPENAI_API_KEY: !Sub "{{resolve:secretsmanager:arn:aws:secretsmanager:us-east-1:985539754737:secret:maharajachef-6whRGm:SecretString:openai_api_key}}"
-          S3_BUCKET: maharaja-chef-diet-plans
+          OPENAI_API_KEY: !Ref OpenAiApiKey
+          S3_BUCKET: !Sub "${AWS::StackName}-diet-plans"
       Policies:
         - DynamoDBCrudPolicy:
             TableName: !Ref DietPlanUsersTable
         - DynamoDBCrudPolicy:
             TableName: !Ref DietPlansTable
-        - Version: '2012-10-17'
-          Statement:
-            - Effect: Allow
-              Action:
-                - secretsmanager:GetSecretValue
-              Resource: "arn:aws:secretsmanager:us-east-1:985539754737:secret:maharajachef-6whRGm"
+       
         - AmazonS3FullAccess
 
   # API Gateway
