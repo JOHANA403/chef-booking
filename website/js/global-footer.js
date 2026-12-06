@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <footer>
         <div class="footer-content">
             <div class="footer-column">
-                <h3>Maharaja Chef Services</h3>
+                <h3>Great Maharaja Street Eats</h3>
                 <p>Premium live counters and catering services. Bringing authentic Indian street food to your events.</p>
             </div>
             <div class="footer-column">
@@ -31,18 +31,17 @@ document.addEventListener('DOMContentLoaded', function() {
                 <h3>Contact Us</h3>
                 <div class="contact-info" style="color: #333;">
                     <p><i class="fas fa-phone"></i> 408-690-1610</p>
-                    <p><i class="fas fa-envelope"></i> info@maharajachef.com</p>
+                    <p><i class="fas fa-envelope"></i> aman@thegreatmaharaja.com</p>
                 </div>
-                <div class="social-media">
-                    <a href="https://www.facebook.com/profile.php?id=61587294953271" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/maharajachef/?hl=en" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="https://x.com/maharajachef" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+               <div class="social-media">
+                    <a href="https://www.facebook.com/profile.php?id=61580126846556" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/maharajastreeteats/?hl=en" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
         </div>
         <hr>
         <div class="footer-bottom">
-            <p>&copy; 2026 Maharaja Chef Services. All rights reserved.</p>
+            <p>&copy; 2026 Great Maharaja Street Eats. All rights reserved.</p>
         </div>
     </footer>
     `;
