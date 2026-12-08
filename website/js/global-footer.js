@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="footer-content">
             <div class="footer-column">
                 <h3>Great Maharaja Street Eats</h3>
-                <p>Premium live counters and catering services. Bringing authentic Indian street food to your events.</p>
+                <p>Live counters and catering services. Bringing authentic Indian street food to your events.</p>
             </div>
             <div class="footer-column">
                 <h3>Live Counters</h3>
